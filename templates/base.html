@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}VoiceLoop - あなたの声を、組織の改善へ{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    {% block extra_css %}{% endblock %}
+    <style>
+        :root {
+            --primary-color: #6366f1;
+            --secondary-color: #8b5cf6;
+            --accent-color: #06b6d4;
+            --dark-color: #1e293b;
+            --light-color: #f8fafc;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--light-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .header {
+            background: white;
+            padding: 20px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .header-links {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+        
+        .header-nav-icons {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            margin-right: 20px;
+        }
+        
+        .header-icon-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: #64748b;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.3s;
+            background: white;
+            border: 2px solid #e2e8f0;
+        }
+        
+        .header-icon-link:hover {
+            background: #f8fafc;
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+        
+        .header-icon-link img {
+            width: 24px;
+            height: 24px;
+            object-fit: contain;
+        }
+        
+        .header-links a {
+            color: #64748b;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+        
+        .header-links a:hover {
+            color: var(--primary-color);
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+        }
+        
+        .tagline {
+            font-size: 0.85rem;
+            color: #64748b;
+            font-weight: 400;
+        }
+        
+        /* ユーザー情報表示 */
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 16px;
+            background: #f8fafc;
+            border-radius: 20px;
+            border: 2px solid #e2e8f0;
+        }
+        
+        .user-icon {
+            font-size: 1.5rem;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            border-radius: 50%;
+        }
+        
+        .user-name {
+            font-weight: 600;
+            color: var(--dark-color);
+            font-size: 0.95rem;
+        }
+        
+        .logout-btn {
+            background: none;
+            border: none;
+            color: #64748b;
+            font-size: 0.9rem;
+            cursor: pointer;
+            padding: 4px 12px;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+        
+        .logout-btn:hover {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+        
+        .main-content {
+            flex: 1;
+        }
+        
+        .footer {
+            background: var(--dark-color);
+            color: white;
+            padding: 30px 0;
+            margin-top: auto;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .icon-svg {
+            width: 100%;
+            height: 100%;
+            fill: currentColor;
+        }
+        
+        .footer-links a {
+            color: #94a3b8;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .header-nav-icons {
+                flex-wrap: wrap;
+                justify-content: center;
+                margin-right: 0;
+            }
+            
+            .header-icon-link span {
+                display: none;
+            }
+            
+            .header-icon-link {
+                padding: 8px;
+            }
+            
+            .logo {
+                flex-direction: column;
+                gap: 8px;
+            }
+            
+            .header-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .user-info {
+                flex-direction: column;
+                gap: 8px;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .footer-links a {
+                margin: 0 10px;
+            }
+        }
+    </style>
+    {% block page_css %}{% endblock %}
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="/" class="logo">
+                 VoiceLoop</span>
+                    <span class="tagline">あなたの声を、組織の改善へ</span>
+                </a>
+                <div class="header-links">
+                    {% if session.get('user_id') %}
+                    <!-- ナビゲーションアイコン -->
+                    <div class="header-nav-icons">
+                        <a href="/survey" class="header-icon-link" title="アンケートに答える">
+                            <svg style="width: 24px; height: 24px; fill: #7c3aed;" viewBox="0 0 70 70">
+                                <rect x="10" y="10" width="50" height="50" rx="8" fill="#7c3aed"/>
+                                <path d="M25 27 L45 27 M25 35 L45 35 M25 43 L45 43" stroke="white" stroke-width="3" stroke-linecap="round"/>
+                            </svg>
+                            <span>アンケート</span>
+                        </a>
+                        <a href="/tweet" class="header-icon-link" title="投稿">
+                            <svg style="width: 24px; height: 24px; fill: #10b981;" viewBox="0 0 70 70">
+                                <rect x="10" y="10" width="50" height="50" rx="8" fill="#10b981"/>
+                                <path d="M25 30 L45 30 L40 40 L30 40 Z" fill="white"/>
+                                <circle cx="32" cy="34" r="2" fill="#10b981"/>
+                            </svg>
+                            <span>声を書く</span>
+                        </a>
+                        <a href="/dashboard" class="header-icon-link" title="みんなの声">
+                            <svg style="width: 24px; height: 24px; fill: #f59e0b;" viewBox="0 0 70 70">
+                                <rect x="10" y="10" width="50" height="50" rx="8" fill="#f59e0b"/>
+                                <path d="M20 45 L30 30 L40 35 L50 20" stroke="white" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <span>みんなの声</span>
+                        </a>
+                    </div>
+                    {% endif %}
+                    
+                    <a href="/guide">使い方ガイド</a>
+                    <a href="/contact">お問い合わせ</a>
+                    
+                    {% if session.get('user_id') %}
+                        <!-- ログイン済み -->
+                        <div class="user-info">
+                            <span class="user-icon">{{ session.get('icon') }}</span>
+                            <span class="user-name">{{ session.get('nickname') }}</span>
+                            <button class="logout-btn" onclick="logout()">ログアウト</button>
+                        </div>
+                    {% else %}
+                        <!-- 未ログイン -->
+                        <a href="/login" style="font-weight: 600; color: var(--primary-color);">ログイン</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <svg class="icon-svg" style="width: 20px; height: 20px;" viewBox="0 0 512 512"><path d="M142.9 142.9c62.2-62.2 162.7-62.5 225.3-1L327 183c-6.9 6.9-8.9 17.2-5.2 26.2s12.5 14.8 22.2 14.8H463.5c0 0 0 0 0 0H472c13.3 0 24-10.7 24-24V72c0-9.7-5.8-18.5-14.8-22.2s-19.3-1.7-26.2 5.2L413.4 96.6c-87.6-86.5-228.7-86.2-315.8 1C73.2 122 55.6 150.7 44.8 181.4c-5.9 16.7 2.9 34.9 19.5 40.8s34.9-2.9 40.8-19.5c7.7-21.8 20.2-42.3 37.8-59.8zM16 312v7.6 .7V440c0 9.7 5.8 18.5 14.8 22.2s19.3 1.7 26.2-5.2l41.6-41.6c87.6 86.5 228.7 86.2 315.8-1c24.4-24.4 42.1-53.1 52.9-83.7c5.9-16.7-2.9-34.9-19.5-40.8s-34.9 2.9-40.8 19.5c-7.7 21.8-20.2 42.3-37.8 59.8c-62.2 62.2-162.7 62.5-225.3 1L185 329c6.9-6.9 8.9-17.2 5.2-26.2s-12.5-14.8-22.2-14.8H48.4h-.7H40c-13.3 0-24 10.7-24 24z"/></svg>
+                    <span>VoiceLoop</span>
+                </div>
+                <div class="footer-links">
+                    <a href="/guide">使い方ガイド</a>
+                    <a href="/contact">お問い合わせ</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // ログアウト機能
+        function logout() {
+            if (confirm('ログアウトしますか？')) {
+                window.location.href = '/logout';
+            }
+        }
+    </script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

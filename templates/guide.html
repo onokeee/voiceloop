@@ -1,0 +1,735 @@
+{% extends "base.html" %}
+
+{% block title %}使い方ガイド - VoiceLoop{% endblock %}
+
+{% block page_css %}
+<style>
+    .guide-hero {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 80px 0;
+        text-align: center;
+        margin-bottom: 60px;
+    }
+    
+    .guide-hero h1 {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 20px;
+    }
+    
+    .guide-hero p {
+        font-size: 1.2rem;
+        opacity: 0.95;
+        max-width: 700px;
+        margin: 0 auto;
+    }
+    
+    .guide-section {
+        padding: 60px 0;
+        border-bottom: 1px solid #e2e8f0;
+    }
+    
+    .guide-section:last-child {
+        border-bottom: none;
+    }
+    
+    .section-title {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #1e293b;
+        margin-bottom: 30px;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+    
+    .section-icon {
+        width: 50px;
+        height: 50px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.5rem;
+    }
+    
+    .section-content {
+        font-size: 1.1rem;
+        line-height: 1.8;
+        color: #475569;
+    }
+    
+    .section-content h3 {
+        color: #1e293b;
+        font-size: 1.4rem;
+        font-weight: 600;
+        margin-top: 30px;
+        margin-bottom: 15px;
+    }
+    
+    .highlight-box {
+        background: #f8fafc;
+        border-left: 4px solid #667eea;
+        padding: 25px;
+        margin: 25px 0;
+        border-radius: 8px;
+    }
+    
+    .highlight-box h4 {
+        color: #667eea;
+        font-weight: 600;
+        margin-bottom: 12px;
+        font-size: 1.2rem;
+    }
+    
+    .highlight-box ul {
+        margin-top: 15px;
+        margin-bottom: 0;
+    }
+    
+    .highlight-box ul li {
+        margin-bottom: 8px;
+    }
+    
+    /* 循環型フロー図のスタイル */
+    .cycle-flow-container {
+        max-width: 900px;
+        margin: 40px auto;
+        position: relative;
+    }
+    
+    .cycle-flow-box {
+        background: white;
+        border-radius: 16px;
+        padding: 25px;
+        margin-bottom: 25px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        border: 3px solid #e2e8f0;
+        position: relative;
+        transition: all 0.3s;
+    }
+    
+    .cycle-flow-box:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        border-color: #667eea;
+    }
+    
+    .cycle-flow-box.genba {
+        background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+        border-color: #fbbf24;
+    }
+    
+    .cycle-flow-box.dashboard {
+        background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+        border-color: #3b82f6;
+    }
+    
+    .cycle-flow-box.robinson {
+        background: linear-gradient(135deg, #e9d5ff 0%, #d8b4fe 100%);
+        border-color: #a855f7;
+    }
+    
+    .cycle-flow-box.action {
+        background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+        border-color: #22c55e;
+    }
+    
+    .cycle-flow-box.kaizen {
+        background: linear-gradient(135deg, #ffe4e6 0%, #fecdd3 100%);
+        border-color: #f43f5e;
+    }
+    
+    .cycle-flow-title {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: #1e293b;
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .cycle-flow-icon {
+        font-size: 1.8rem;
+    }
+    
+    .cycle-flow-content {
+        color: #475569;
+        line-height: 1.7;
+        font-size: 1.05rem;
+    }
+    
+    .cycle-flow-content ul {
+        margin-top: 10px;
+        padding-left: 20px;
+    }
+    
+    .cycle-flow-content li {
+        margin-bottom: 6px;
+    }
+    
+    .cycle-flow-content strong {
+        color: #1e293b;
+    }
+    
+    .cycle-arrow {
+        text-align: center;
+        font-size: 2.5rem;
+        color: #667eea;
+        margin: -10px 0;
+        position: relative;
+        z-index: 1;
+    }
+    
+    .cycle-arrow-back {
+        text-align: center;
+        font-size: 2.5rem;
+        color: #667eea;
+        margin: 20px 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+    }
+    
+    .cycle-arrow-back::before,
+    .cycle-arrow-back::after {
+        content: '';
+        flex: 1;
+        height: 3px;
+        background: linear-gradient(to right, #667eea, #764ba2);
+        border-radius: 2px;
+    }
+    
+    .privacy-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 25px;
+        margin-top: 30px;
+    }
+    
+    .privacy-card {
+        background: white;
+        border-radius: 12px;
+        padding: 25px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        border: 2px solid #e2e8f0;
+        transition: all 0.3s;
+    }
+    
+    .privacy-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        border-color: #667eea;
+    }
+    
+    .privacy-card-icon {
+        width: 50px;
+        height: 50px;
+        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.5rem;
+        margin-bottom: 15px;
+    }
+    
+    .privacy-card-icon.warning {
+        background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    }
+    
+    .privacy-card h4 {
+        color: #1e293b;
+        font-size: 1.2rem;
+        font-weight: 600;
+        margin-bottom: 12px;
+    }
+    
+    .privacy-card p {
+        color: #64748b;
+        line-height: 1.6;
+        margin: 0;
+    }
+    
+    .developer-message {
+        background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+        border-radius: 16px;
+        padding: 40px;
+        margin: 40px 0;
+        border: 2px solid #fbbf24;
+    }
+    
+    .developer-message h3 {
+        color: #92400e;
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .developer-message p {
+        color: #78350f;
+        font-size: 1.1rem;
+        line-height: 1.8;
+        margin-bottom: 15px;
+    }
+    
+    .developer-message .signature {
+        text-align: right;
+        font-style: italic;
+        color: #92400e;
+        margin-top: 25px;
+        font-weight: 600;
+    }
+    
+    .key-features {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin-top: 30px;
+    }
+    
+    .feature-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 15px;
+        padding: 20px;
+        background: white;
+        border-radius: 10px;
+        border: 2px solid #e2e8f0;
+    }
+    
+    .feature-icon {
+        font-size: 2rem;
+        flex-shrink: 0;
+    }
+    
+    .feature-text h5 {
+        color: #1e293b;
+        font-size: 1.1rem;
+        font-weight: 600;
+        margin-bottom: 5px;
+    }
+    
+    .feature-text p {
+        color: #64748b;
+        font-size: 0.95rem;
+        margin: 0;
+        line-height: 1.5;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="guide-hero">
+    <div class="container">
+        <h1>🎯 使い方ガイド</h1>
+        <p>VoiceLoopで、あなたの声を組織の改善に活かしませんか？<br>このガイドでは、システムの目的・使い方・仕組みを詳しく説明します。</p>
+    </div>
+</div>
+
+<div class="container">
+    <!-- セクション1: このアプリの目的・狙い・背景 -->
+    <section class="guide-section">
+        <h2 class="section-title">
+            <span class="section-icon">💡</span>
+            VoiceLoopとは？
+        </h2>
+        <div class="section-content">
+            <p>
+                VoiceLoop（ボイスループ）は、<strong>現場一人ひとりの「声」を集め、組織の改善につなげる</strong>ためのフィードバックシステムです。
+            </p>
+            
+            <h3>🎯 開発の背景</h3>
+            <p>
+                多くの組織では、以下のような課題があります：
+            </p>
+            <ul>
+                <li>「言いたいことはあるけど、言う場所がない」</li>
+                <li>「意見を出しても、どう活かされているか分からない」</li>
+                <li>「改善提案をしても、実際に変わることは少ない」</li>
+                <li>「アンケートに答えても、結果が見えない」</li>
+            </ul>
+            
+            <div class="highlight-box">
+                <h4>🔄 VoiceLoopが目指すもの</h4>
+                <p>
+                    VoiceLoopは、現場の声を「集めて終わり」ではなく、<strong>「集める → 可視化する → 改善する → フィードバックする」という循環（ループ）</strong>を作り出します。
+                </p>
+                <p style="margin-top: 10px;">
+                    このループによって、一人ひとりの声が確実に組織の改善につながり、働きやすい職場環境が実現されます。
+                </p>
+            </div>
+            
+            <h3>🌟 主な特徴</h3>
+            <div class="key-features">
+                <div class="feature-item">
+                    <div class="feature-icon">🔒</div>
+                    <div class="feature-text">
+                        <h5>匿名性の保護</h5>
+                        <p>安心して本音を書ける環境を提供します</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">📊</div>
+                    <div class="feature-text">
+                        <h5>リアルタイム可視化</h5>
+                        <p>みんなの声が即座にダッシュボードに反映</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🎯</div>
+                    <div class="feature-text">
+                        <h5>分析・改善提案</h5>
+                        <p>データから具体的な改善策を導き出します</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🔄</div>
+                    <div class="feature-text">
+                        <h5>継続的な改善</h5>
+                        <p>フィードバックループで組織が成長</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- セクション2: 業務の流れ・仕組み図（循環型） -->
+    <section class="guide-section">
+        <h2 class="section-title">
+            <span class="section-icon">🔄</span>
+            VoiceLoopの業務フロー
+        </h2>
+        <div class="section-content">
+            <p>
+                VoiceLoopは、現場の声を起点とした<strong>継続的な改善サイクル</strong>を実現します。<br>
+                以下の流れで、あなたの声が確実に改善へとつながります。
+            </p>
+            
+            <div class="cycle-flow-container">
+                <!-- ステップ1: 現場 -->
+                <div class="cycle-flow-box genba">
+                    <div class="cycle-flow-title">
+                        <span class="cycle-flow-icon">👥</span>
+                        現場
+                    </div>
+                    <div class="cycle-flow-content">
+                        <strong>声を集める</strong>
+                        <ul>
+                            <li><strong>月1回のアンケート</strong>：定期的に現場の状況を把握</li>
+                            <li><strong>いつでも投稿</strong>：気づいたときに自由に声を届けられる</li>
+                        </ul>
+                        <p style="margin-top: 10px; font-size: 0.95rem; color: #78350f;">
+                            💡 匿名で安心して本音を書けます
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="cycle-arrow">↓</div>
+                
+                <!-- ステップ2: 声の見える化ページ（ダッシュボード） -->
+                <div class="cycle-flow-box dashboard">
+                    <div class="cycle-flow-title">
+                        <span class="cycle-flow-icon">📊</span>
+                        声の見える化ページ（ダッシュボード）
+                    </div>
+                    <div class="cycle-flow-content">
+                        <strong>自動反映・可視化</strong>
+                        <ul>
+                            <li>投稿された声がリアルタイムで反映</li>
+                            <li>統計データ・グラフで傾向を把握</li>
+                            <li>全員が閲覧可能</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="cycle-arrow">↓</div>
+                
+                <!-- ステップ3: Robinson Colabメンバー -->
+                <div class="cycle-flow-box robinson">
+                    <div class="cycle-flow-title">
+                        <span class="cycle-flow-icon">🤝</span>
+                        (KIW)Robinson Colabメンバー
+                    </div>
+                    <div class="cycle-flow-content">
+                        <strong>部門や立場を超えた市民開発・業務改善コミュニティ</strong>
+                        <ul>
+                            <li>声の確認・分析</li>
+                            <li>要求定義 / 要件定義</li>
+                            <li>アクションプランの策定</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="cycle-arrow">↓</div>
+                
+                <!-- ステップ4: 改善アクション -->
+                <div class="cycle-flow-box action">
+                    <div class="cycle-flow-title">
+                        <span class="cycle-flow-icon">⚙️</span>
+                        改善アクション
+                    </div>
+                    <div class="cycle-flow-content">
+                        <strong>働きかけ・実行</strong>
+                        <ul>
+                            <li>関連PJ・関連部門への提案</li>
+                            <li>要件定義 → 提案作成 → 打合せ</li>
+                            <li>改善実行・改善サポート</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="cycle-arrow">↓</div>
+                
+                <!-- ステップ5: 改善の見える化ページ -->
+                <div class="cycle-flow-box kaizen">
+                    <div class="cycle-flow-title">
+                        <span class="cycle-flow-icon">📈</span>
+                        改善の見える化ページ
+                    </div>
+                    <div class="cycle-flow-content">
+                        <strong>結果を報告・共有</strong>
+                        <ul>
+                            <li>改善事例の紹介</li>
+                            <li>進捗状況の更新</li>
+                            <li>Before / After の比較</li>
+                        </ul>
+                        <p style="margin-top: 10px; font-size: 0.95rem; color: #9f1239;">
+                            💡 定期的に更新され、改善の成果が見える
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- ループバック -->
+                <div class="cycle-arrow-back">
+                    <span style="font-weight: 700; font-size: 1.1rem;">↑ 改善結果を見て、また新たな声を届ける ↑</span>
+                </div>
+            </div>
+            
+            <div class="highlight-box" style="margin-top: 40px;">
+                <h4>🔄 継続的な改善サイクル</h4>
+                <p>
+                    この一連の流れが<strong>「ループ（循環）」</strong>として機能することで、<br>
+                    現場の声 → 可視化 → 分析 → 改善 → フィードバック → また新たな声<br>
+                    という好循環が生まれ、組織全体が成長し続けます。
+                </p>
+                <p style="margin-top: 15px;">
+                    あなたの一つひとつの声が、この循環を回す原動力となります。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- セクション3: 情報の開示範囲 -->
+    <section class="guide-section">
+        <h2 class="section-title">
+            <span class="section-icon">🔐</span>
+            情報の開示範囲とプライバシー保護
+        </h2>
+        <div class="section-content">
+            <p>
+                VoiceLoopでは、<strong>あなたのプライバシーを最優先</strong>に考えています。
+                以下の通り、情報の開示範囲を厳格に管理しています。
+            </p>
+            
+            <div class="privacy-grid">
+                <div class="privacy-card">
+                    <div class="privacy-card-icon">✅</div>
+                    <h4>全現場に公開される情報</h4>
+                    <p>
+                        • 投稿内容（テキスト）<br>
+                        • カテゴリ・タグ<br>
+                        • 投稿日時<br>
+                        • 統計データ・グラフ
+                    </p>
+                </div>
+                
+                <div class="privacy-card">
+                    <div class="privacy-card-icon warning">🔒</div>
+                    <h4>管理者のみが見られる情報</h4>
+                    <p>
+                        • 投稿者の部署情報（統計分析用）<br>
+                        • IPアドレス（不正投稿対策）<br>
+                        • 詳細な分析データ
+                    </p>
+                </div>
+                
+                <div class="privacy-card">
+                    <div class="privacy-card-icon">🚫</div>
+                    <h4>誰にも公開されない情報</h4>
+                    <p>
+                        • 投稿者の個人名（※）<br>
+                        • パスワード（暗号化保存）<br>
+                        <small style="font-size: 0.85rem; color: #94a3b8;">※開発者のみDB上で確認可能（下記参照）</small>
+                    </p>
+                </div>
+            </div>
+            
+            <div class="highlight-box" style="margin-top: 40px;">
+                <h4>🛡️ 匿名性の保証と管理</h4>
+                <p>
+                    投稿内容は基本的に匿名で、一般の管理者であっても「誰が何を書いたか」を知ることはできません。
+                </p>
+                <p style="margin-top: 15px;">
+                    ただし、システムの健全性を保つため、<strong>開発者（小野寺）のみがデータベースレベルで投稿者情報にアクセスできる設計</strong>となっています。これは以下の目的のためです：
+                </p>
+                <ul>
+                    <li>不正投稿や荒らし行為への対応</li>
+                    <li>誹謗中傷やハラスメントに該当する投稿の調査</li>
+                    <li>システム障害時のデータ復旧</li>
+                    <li>セキュリティインシデントへの対応</li>
+                </ul>
+                <p style="margin-top: 15px;">
+                    <strong>通常の運用において、開発者が投稿者を特定することはありません。</strong><br>
+                    また、特定が必要な場合も、人事部門や関係者と協議の上、適切な手続きを経て行います。
+                </p>
+                <p style="margin-top: 15px;">
+                    安心して、率直な意見を書いてください。
+                </p>
+            </div>
+            
+            <h3 style="margin-top: 40px;">📋 データの管理方針</h3>
+            <ul>
+                <li><strong>保存期間：</strong> 投稿データは2年間保存され、その後は自動削除されます</li>
+                <li><strong>アクセス制限：</strong> 管理画面へのアクセスは、権限を持つ担当者のみに制限されています</li>
+                <li><strong>外部提供：</strong> 投稿データを外部の第三者に提供することは一切ありません</li>
+                <li><strong>セキュリティ：</strong> 通信は暗号化され、データベースは厳重に保護されています</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- セクション4: よくある質問 -->
+    <section class="guide-section">
+        <h2 class="section-title">
+            <span class="section-icon">❓</span>
+            よくある質問
+        </h2>
+        <div class="section-content">
+            <div class="highlight-box">
+                <h4>Q1. 本当に匿名ですか？バレることはありませんか？</h4>
+                <p>
+                    <strong>A.</strong> 一般の管理者や他の現場の人には、投稿者を特定することはできません。
+                </p>
+                <p style="margin-top: 10px;">
+                    ただし、システムを開発・管理している小野寺のみは、データベースにアクセスすることで技術的には投稿者を確認できます。これは、以下のような場合に備えた設計です：
+                </p>
+                <ul>
+                    <li>明らかな誹謗中傷や不適切な投稿があった場合</li>
+                    <li>システムトラブルの調査・復旧が必要な場合</li>
+                    <li>セキュリティ上の問題が発生した場合</li>
+                </ul>
+                <p style="margin-top: 10px;">
+                    通常の運用では投稿者を確認することはありませんし、仮に確認が必要な場合も、人事部門等と協議の上、慎重に対応します。
+                </p>
+                <p style="margin-top: 10px;">
+                    「完全匿名」ではなく「実質的な匿名性の保護」という表現が正確ですが、安心して率直な意見を書いていただけるシステムを目指しています。
+                </p>
+            </div>
+            
+            <div class="highlight-box">
+                <h4>Q2. どんなことを書けばいいですか？</h4>
+                <p>
+                    <strong>A.</strong> 日々の業務で感じた改善点、困っていること、良かったこと、提案など、何でも構いません。
+                    小さなことでも大丈夫です。あなたの率直な声が、組織の改善につながります。
+                </p>
+            </div>
+            
+            <div class="highlight-box">
+                <h4>Q3. 投稿した内容は必ず改善されますか？</h4>
+                <p>
+                    <strong>A.</strong> すべての投稿に即座に対応することは難しいですが、集まった声は必ず分析し、
+                    優先度の高いものから順次対応していきます。定期的に改善状況を報告しますので、ご確認ください。
+                </p>
+            </div>
+            
+            <div class="highlight-box">
+                <h4>Q4. どのくらいの頻度で投稿すればいいですか？</h4>
+                <p>
+                    <strong>A.</strong> 特に決まりはありません。気づいたときに、思ったときに、気軽に投稿してください。
+                    定期的なアンケートもありますが、それ以外でもいつでも声を届けられます。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- セクション5: 開発者・管理者メッセージ -->
+    <section class="guide-section">
+        <h2 class="section-title">
+            <span class="section-icon">✉️</span>
+            開発者・管理者からのメッセージ
+        </h2>
+        <div class="developer-message">
+            <h3 style="text-align: center; font-size: 1.8rem; margin-bottom: 30px;">「個より全体。今より未来。」</h3>
+            <p>
+                このアプリには、この思いを込めています。
+            </p>
+            <p>
+                現場には、係やUnit、所属、班、立場の違いがあります。<br>
+                同じ場所で働いていても、見えている景色や感じていることは、少しずつ違います。
+            </p>
+            <p>
+                ひとりの声だけでは、なかなか動かせなかったことも、<br>
+                複数の声が重なり、同じ思いや、違った感じ方が見えてくると、<br>
+                それは<strong>「現場のリアル」</strong>として届きます。
+            </p>
+            <p>
+                このアプリは、匿名で、安心して、今感じていることを出してもらうための場です。<br>
+                誰かを評価したり、責めたりするためのものではありません。
+            </p>
+            <p>
+                集まった声やアンケート結果は、<strong>みんなが見える形で共有</strong>し、<br>
+                管理者が内容を受け止め、どう向き合うかを必ずお伝えします。
+            </p>
+            <p>
+                このやり取りを通じて、<strong>立場や部署を越えたつながり</strong>が生まれ、<br>
+                少しずつ同じ方向を向いて進めるようになる。<br>
+                そして、改善の輪が広がっていくことを願っています。
+            </p>
+            <div style="background: rgba(255, 255, 255, 0.5); padding: 25px; border-radius: 12px; margin: 30px 0; border-left: 4px solid #92400e;">
+                <p style="font-size: 1.3rem; font-weight: 700; text-align: center; margin-bottom: 15px; color: #92400e;">
+                    言える。伝わる。つながる。変わる。
+                </p>
+                <p style="text-align: center; margin: 0;">
+                    このサイクルが、より大きく、より早く回っていくことで、<br>
+                    やりがいや楽しさを感じられる現場が、少しずつ増えていくと信じています。
+                </p>
+            </div>
+            <div class="signature">
+                IT高度化構築／製造支援<br>
+                小野寺 啓太
+            </div>
+        </div>
+    </section>
+
+    <!-- CTAセクション -->
+    <section class="guide-section" style="text-align: center; padding: 80px 0;">
+        <h2 style="font-size: 2rem; color: #1e293b; margin-bottom: 20px;">
+            さあ、あなたの声を届けましょう 🎤
+        </h2>
+        <p style="font-size: 1.2rem; color: #64748b; margin-bottom: 40px;">
+            VoiceLoopで、より良い職場環境を一緒に作りませんか？
+        </p>
+        {% if session.get('user_id') %}
+        <a href="/survey" class="btn btn-lg" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 15px 40px; border-radius: 30px; text-decoration: none; font-size: 1.1rem; box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);">
+            📝 アンケートに答える
+        </a>
+        <a href="/tweet" class="btn btn-lg" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white; padding: 15px 40px; border-radius: 30px; text-decoration: none; font-size: 1.1rem; margin-left: 15px; box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);">
+            ✍️ 自由に投稿する
+        </a>
+        {% else %}
+        <a href="/login" class="btn btn-lg" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 15px 40px; border-radius: 30px; text-decoration: none; font-size: 1.1rem; box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);">
+            🚀 ログインして始める
+        </a>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

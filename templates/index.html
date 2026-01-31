@@ -1,0 +1,215 @@
+{% extends "base.html" %}
+
+{% block title %}VoiceLoop - みんなの声を、組織の改善へ{% endblock %}
+
+{% block page_css %}
+<style>
+    .main-content {
+        padding: 60px 0;
+    }
+    
+    .welcome-section {
+        text-align: center;
+        margin-bottom: 50px;
+    }
+    
+    .welcome-title {
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--dark-color);
+        margin-bottom: 15px;
+    }
+    
+    .welcome-text {
+        font-size: 1.1rem;
+        color: #64748b;
+        max-width: 850px;
+        margin: 0 auto;
+        line-height: 1.8;
+    }
+    
+    .function-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 25px;
+        max-width: 1000px;
+        margin: 0 auto;
+    }
+    
+    .function-card {
+        background: white;
+        border-radius: 16px;
+        padding: 40px 30px;
+        text-align: center;
+        transition: all 0.3s ease;
+        border: 2px solid transparent;
+        cursor: pointer;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    }
+    
+    .function-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 12px 24px rgba(99, 102, 241, 0.15);
+        border-color: var(--primary-color);
+    }
+    
+    .function-icon {
+        width: 70px;
+        height: 70px;
+        background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        font-size: 1.8rem;
+        color: white;
+        padding: 15px;
+    }
+    
+    .function-icon svg {
+        width: 100%;
+        height: 100%;
+        max-width: 40px;
+        max-height: 40px;
+    }
+    
+    .function-card:nth-child(2) .function-icon {
+        background: linear-gradient(135deg, #10b981, #059669);
+    }
+    
+    .function-card:nth-child(3) .function-icon {
+        background: linear-gradient(135deg, #f59e0b, #d97706);
+    }
+    
+    .function-title {
+        font-size: 1.4rem;
+        font-weight: 700;
+        margin-bottom: 12px;
+        color: var(--dark-color);
+    }
+    
+    .function-description {
+        color: #64748b;
+        font-size: 0.95rem;
+        line-height: 1.6;
+    }
+    
+    .info-section {
+        background: white;
+        border-radius: 12px;
+        padding: 25px;
+        margin-top: 40px;
+        max-width: 1000px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    
+    .info-title {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: var(--dark-color);
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+    }
+    
+    .info-title i {
+        margin-right: 10px;
+        color: var(--primary-color);
+    }
+    
+    .info-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+    
+    .info-list li {
+        padding: 8px 0;
+        color: #64748b;
+        font-size: 0.95rem;
+        display: flex;
+        align-items: start;
+    }
+    
+    .info-list li i {
+        color: var(--accent-color);
+        margin-right: 10px;
+        margin-top: 4px;
+        font-size: 0.8rem;
+    }
+    
+    @media (max-width: 768px) {
+        .function-cards {
+            grid-template-columns: 1fr;
+        }
+        
+        .welcome-title {
+            font-size: 1.6rem;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="welcome-section">
+        <h1 class="welcome-title">ようこそ、VoiceLoop へ</h1>
+        <p class="welcome-text">
+            日々の業務での気づき、アイデアを共有し、集まった声を見える化して、実際の改善アクションへ。<br>
+            声が巡り、組織が動く仕組みです。
+        </p>
+    </div>
+
+    <div class="function-cards">
+        <div class="function-card" onclick="location.href='/survey'">
+            <div class="function-icon">
+                <svg class="icon-svg" viewBox="0 0 512 512"><path d="M64 112c-8.8 0-16 7.2-16 16v22.1L220.5 291.7c20.7 17 50.4 17 71.1 0L464 150.1V128c0-8.8-7.2-16-16-16H64zM48 212.2V384c0 8.8 7.2 16 16 16H448c8.8 0 16-7.2 16-16V212.2L322 328.8c-38.4 31.5-93.7 31.5-132 0L48 212.2zM0 128C0 92.7 28.7 64 64 64H448c35.3 0 64 28.7 64 64V384c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V128z"/></svg>
+            </div>
+            <h2 class="function-title">アンケートに答える</h2>
+            <p class="function-description">
+                定期的に届く質問に、クリックで簡単に回答できます。所要時間は1〜2分程度です。
+            </p>
+        </div>
+
+        <div class="function-card" onclick="location.href='/tweet'">
+            <div class="function-icon">
+                <svg class="icon-svg" viewBox="0 0 512 512"><path d="M64 0C28.7 0 0 28.7 0 64V352c0 35.3 28.7 64 64 64h96v80c0 6.1 3.4 11.6 8.8 14.3s11.9 2.1 16.8-1.5L309.3 416H448c35.3 0 64-28.7 64-64V64c0-35.3-28.7-64-64-64H64z"/></svg>
+            </div>
+            <h2 class="function-title">声を書く</h2>
+            <p class="function-description">
+                気づき、アイデア、改善案を匿名投稿。いいねやコメントで共感を共有できます。
+            </p>
+        </div>
+
+        <div class="function-card" onclick="location.href='/dashboard'">
+            <div class="function-icon">
+                <svg class="icon-svg" viewBox="0 0 512 512"><path d="M64 64c0-17.7-14.3-32-32-32S0 46.3 0 64V400c0 44.2 35.8 80 80 80H480c17.7 0 32-14.3 32-32s-14.3-32-32-32H80c-8.8 0-16-7.2-16-16V64zm406.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L320 210.7l-57.4-57.4c-12.5-12.5-32.8-12.5-45.3 0l-112 112c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L240 221.3l57.4 57.4c12.5 12.5 32.8 12.5 45.3 0l128-128z"/></svg>
+            </div>
+            <h2 class="function-title">みんなの声</h2>
+            <p class="function-description">
+                集まった声の集計結果や傾向を確認できます。個人は特定されません。
+            </p>
+        </div>
+
+    </div>
+
+    <div class="info-section">
+        <div class="info-title">
+            <i><svg class="icon-svg" style="width: 20px; height: 20px;" viewBox="0 0 448 512"><path d="M144 144v48H304V144c0-44.2-35.8-80-80-80s-80 35.8-80 80zM80 192V144C80 64.5 144.5 0 224 0s144 64.5 144 144v48h16c35.3 0 64 28.7 64 64V448c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V256c0-35.3 28.7-64 64-64H80z"/></svg></i>
+            安心して使っていただくために
+        </div>
+        <ul class="info-list">
+            <li>
+                <i><svg class="icon-svg" style="width: 12px; height: 12px;" viewBox="0 0 448 512"><path d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/></svg></i>
+                <span>すべての回答・投稿は匿名で処理され、個人を特定することはできません</span>
+            </li>
+            <li>
+                <i><svg class="icon-svg" style="width: 12px; height: 12px;" viewBox="0 0 448 512"><path d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/></svg></i>
+                <span>収集したデータは組織改善の目的のみに使用し、人事評価には一切使用しません</span>
+            </li>
+        </ul>
+    </div>
+</div>
+{% endblock %}

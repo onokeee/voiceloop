@@ -1,0 +1,326 @@
+{% extends "base.html" %}
+
+{% block title %}お問い合わせ - VoiceLoop{% endblock %}
+
+{% block page_css %}
+<style>
+    .main-content {
+        padding: 40px 0;
+    }
+    
+    .page-title {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: var(--dark-color);
+        margin-bottom: 10px;
+    }
+    
+    .page-description {
+        color: #64748b;
+        margin-bottom: 30px;
+    }
+    
+    .contact-card {
+        background: white;
+        border-radius: 16px;
+        padding: 40px;
+        max-width: 700px;
+        margin: 0 auto;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    }
+    
+    .form-group {
+        margin-bottom: 25px;
+    }
+    
+    .form-label {
+        font-weight: 600;
+        color: var(--dark-color);
+        margin-bottom: 8px;
+        display: block;
+    }
+    
+    .required {
+        color: #ef4444;
+        margin-left: 4px;
+    }
+    
+    .form-control {
+        width: 100%;
+        border: 2px solid #e2e8f0;
+        border-radius: 8px;
+        padding: 12px;
+        font-size: 1rem;
+        transition: border-color 0.3s;
+    }
+    
+    .form-control:focus {
+        outline: none;
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+    }
+    
+    textarea.form-control {
+        resize: vertical;
+        min-height: 150px;
+        font-family: inherit;
+    }
+    
+    .form-hint {
+        color: #94a3b8;
+        font-size: 0.85rem;
+        margin-top: 5px;
+    }
+    
+    .btn-submit {
+        background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        color: white;
+        border: none;
+        padding: 14px 40px;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: transform 0.2s, box-shadow 0.2s;
+        width: 100%;
+    }
+    
+    .btn-submit:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+    }
+    
+    .btn-submit:disabled {
+        background: #94a3b8;
+        cursor: not-allowed;
+        transform: none;
+    }
+    
+    .alert {
+        padding: 15px 20px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        font-weight: 500;
+    }
+    
+    .alert-success {
+        background: #d1fae5;
+        color: #065f46;
+        border: 1px solid #6ee7b7;
+    }
+    
+    .alert-error {
+        background: #fee2e2;
+        color: #991b1b;
+        border: 1px solid #fca5a5;
+    }
+    
+    .contact-info {
+        background: #f8fafc;
+        border-radius: 12px;
+        padding: 20px;
+        margin-top: 30px;
+    }
+    
+    .contact-info h3 {
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--dark-color);
+        margin-bottom: 10px;
+    }
+    
+    .contact-info p {
+        color: #64748b;
+        font-size: 0.9rem;
+        line-height: 1.6;
+        margin-bottom: 8px;
+    }
+    
+    .user-info-display {
+        background: #f0fdf4;
+        border: 1px solid #86efac;
+        border-radius: 8px;
+        padding: 12px;
+        margin-bottom: 20px;
+        font-size: 0.9rem;
+        color: #166534;
+    }
+    
+    @media (max-width: 768px) {
+        .contact-card {
+            padding: 25px;
+        }
+        
+        .page-title {
+            font-size: 1.5rem;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="page-title text-center">お問い合わせ</h1>
+    <p class="page-description text-center">VoiceLoopのご質問やご要望をお聞かせください</p>
+
+    <div class="contact-card">
+        <div id="alert-container"></div>
+        
+        <!-- ログイン情報表示 -->
+        <div id="user-info-display" style="display: none;"></div>
+        
+        <form id="contactForm">
+            <!-- ログインしていない場合のみ表示 -->
+            <div class="form-group" id="nameGroup">
+                <label class="form-label">
+                    お名前<span class="required">*</span>
+                </label>
+                <input type="text" class="form-control" id="name" name="name">
+            </div>
+            
+            <div class="form-group" id="emailGroup">
+                <label class="form-label">
+                    メールアドレス<span class="required">*</span>
+                </label>
+                <input type="email" class="form-control" id="email" name="email">
+                <div class="form-hint">返信が必要な場合はご記入ください</div>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">
+                    件名<span class="required">*</span>
+                </label>
+                <input type="text" class="form-control" id="subject" name="subject" required>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">
+                    お問い合わせ種別<span class="required">*</span>
+                </label>
+                <select class="form-control" id="category" name="category" required>
+                    <option value="">選択してください</option>
+                    <option value="不具合報告">不具合報告</option>
+                    <option value="機能要望">機能要望</option>
+                    <option value="使い方の質問">使い方の質問</option>
+                    <option value="その他">その他</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">
+                    お問い合わせ内容<span class="required">*</span>
+                </label>
+                <textarea class="form-control" id="message" name="message" required placeholder="詳しい内容をご記入ください"></textarea>
+            </div>
+            
+            <button type="submit" class="btn-submit" id="submitBtn">送信する</button>
+        </form>
+        
+        <div class="contact-info">
+            <h3>📧 お問い合わせについて</h3>
+            <p>• 通常10稼働日以内に返信いたします</p>
+            <p>• 個人情報は適切に管理し、お問い合わせ対応以外には使用しません</p>
+
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // ページ読み込み時にログイン状態を確認
+    async function checkLoginStatus() {
+        try {
+            const response = await fetch('/api/current-user');
+            const data = await response.json();
+            
+            if (data.loggedIn) {
+                // ログイン中 → 名前とメールアドレスフィールドを非表示
+                document.getElementById('nameGroup').style.display = 'none';
+                document.getElementById('emailGroup').style.display = 'none';
+                
+                // ログイン情報を表示
+                //const userInfoDisplay = document.getElementById('user-info-display');
+                //userInfoDisplay.innerHTML = `
+                //    <strong>ログイン中:</strong> ${data.user.fullName} (${data.user.email})
+                //`;
+                userInfoDisplay.style.display = 'block';
+            } else {
+                // 未ログイン → 名前とメールアドレスフィールドを必須にする
+                document.getElementById('name').required = true;
+                document.getElementById('email').required = true;
+            }
+        } catch (error) {
+            console.error('ログイン状態確認エラー:', error);
+        }
+    }
+    
+    // ページ読み込み時に実行
+    checkLoginStatus();
+    
+    document.getElementById('contactForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        const submitBtn = document.getElementById('submitBtn');
+        const alertContainer = document.getElementById('alert-container');
+        
+        // ボタンを無効化
+        submitBtn.disabled = true;
+        submitBtn.textContent = '送信中...';
+        
+        // フォームデータを取得
+        const formData = {
+            name: document.getElementById('name').value.trim(),
+            email: document.getElementById('email').value.trim(),
+            subject: document.getElementById('subject').value.trim(),
+            category: document.getElementById('category').value,
+            message: document.getElementById('message').value.trim()
+        };
+        
+        try {
+            const response = await fetch('/contact/send', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(formData)
+            });
+            
+            const data = await response.json();
+            
+            if (data.success) {
+                // 成功メッセージを表示
+                alertContainer.innerHTML = `
+                    <div class="alert alert-success">
+                        ✓ お問い合わせを送信しました。ご連絡ありがとうございます。
+                    </div>
+                `;
+                
+                // フォームをリセット
+                document.getElementById('contactForm').reset();
+                
+                // ページトップにスクロール
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                // エラーメッセージを表示
+                alertContainer.innerHTML = `
+                    <div class="alert alert-error">
+                        ✗ ${data.message || '送信に失敗しました。しばらく経ってから再度お試しください。'}
+                    </div>
+                `;
+            }
+        } catch (error) {
+            console.error('送信エラー:', error);
+            alertContainer.innerHTML = `
+                <div class="alert alert-error">
+                    ✗ 送信に失敗しました。ネットワーク接続を確認してください。
+                </div>
+            `;
+        } finally {
+            // ボタンを有効化
+            submitBtn.disabled = false;
+            submitBtn.textContent = '送信する';
+        }
+    });
+</script>
+{% endblock %}

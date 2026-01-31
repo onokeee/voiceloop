@@ -1,0 +1,348 @@
+{% extends "base.html" %}
+
+{% block title %}今月のアンケート - VoiceLoop{% endblock %}
+
+{% block page_css %}
+<style>
+    .main-content {
+        padding: 60px 0;
+    }
+    
+    .survey-container {
+        max-width: 800px;
+        margin: 0 auto;
+    }
+    
+    .survey-header {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+    
+    .survey-badge {
+        display: inline-block;
+        background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        color: white;
+        padding: 8px 20px;
+        border-radius: 20px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        margin-bottom: 15px;
+    }
+    
+    .survey-title {
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--dark-color);
+        margin-bottom: 10px;
+    }
+    
+    .survey-description {
+        color: #64748b;
+        font-size: 0.95rem;
+    }
+    
+    .survey-card {
+        background: white;
+        border-radius: 16px;
+        padding: 40px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        margin-bottom: 30px;
+    }
+    
+    .question-block {
+        margin-bottom: 40px;
+    }
+    
+    .question-block:last-of-type {
+        margin-bottom: 30px;
+    }
+    
+    .question-number {
+        display: inline-block;
+        background: var(--primary-color);
+        color: white;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        text-align: center;
+        line-height: 32px;
+        font-weight: 700;
+        margin-bottom: 12px;
+    }
+    
+    .question-text {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: var(--dark-color);
+        margin-bottom: 20px;
+    }
+    
+    .answer-options {
+        display: flex;
+        gap: 12px;
+        justify-content: space-between;
+    }
+    
+    .answer-option {
+        flex: 1;
+        position: relative;
+    }
+    
+    .answer-option input[type="radio"] {
+        display: none;
+    }
+    
+    .answer-label {
+        display: block;
+        padding: 20px 10px;
+        border: 2px solid #e2e8f0;
+        border-radius: 12px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s;
+        background: white;
+    }
+    
+    .answer-label:hover {
+        border-color: var(--primary-color);
+        background: rgba(99, 102, 241, 0.05);
+    }
+    
+    .answer-option input[type="radio"]:checked + .answer-label {
+        border-color: var(--primary-color);
+        background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(139, 92, 246, 0.1));
+        box-shadow: 0 4px 12px rgba(99, 102, 241, 0.2);
+    }
+    
+    .answer-emoji {
+        font-size: 2rem;
+        display: block;
+        margin-bottom: 8px;
+    }
+    
+    .answer-text {
+        font-size: 0.85rem;
+        color: #64748b;
+        font-weight: 600;
+    }
+    
+    .comments-section {
+        margin-top: 40px;
+        padding-top: 40px;
+        border-top: 2px solid #f1f5f9;
+    }
+    
+    .comments-label {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: var(--dark-color);
+        margin-bottom: 12px;
+        display: block;
+    }
+    
+    .comments-textarea {
+        width: 100%;
+        min-height: 120px;
+        padding: 15px;
+        border: 2px solid #e2e8f0;
+        border-radius: 12px;
+        font-size: 0.95rem;
+        font-family: inherit;
+        resize: vertical;
+        transition: all 0.3s;
+    }
+    
+    .comments-textarea:focus {
+        outline: none;
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+    }
+    
+    .submit-btn {
+        width: 100%;
+        padding: 18px;
+        background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        color: white;
+        border: none;
+        border-radius: 12px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+        margin-top: 20px;
+    }
+    
+    .submit-btn:hover:not(:disabled) {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(99, 102, 241, 0.4);
+    }
+    
+    .submit-btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+    
+    .already-responded {
+        text-align: center;
+        padding: 40px;
+        background: #f0f9ff;
+        border: 2px solid #bae6fd;
+        border-radius: 16px;
+        margin-top: 20px;
+    }
+    
+    .already-responded h3 {
+        color: #0369a1;
+        margin-bottom: 10px;
+    }
+    
+    .already-responded p {
+        color: #075985;
+    }
+    
+    @media (max-width: 768px) {
+        .answer-options {
+            flex-direction: column;
+        }
+        
+        .survey-card {
+            padding: 25px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="survey-container">
+        {% if error %}
+            <div class="survey-card">
+                <p style="text-align: center; color: #dc2626;">{{ error }}</p>
+            </div>
+        {% elif has_responded %}
+            <div class="survey-header">
+                <div class="survey-badge">今月のアンケート</div>
+                <h1 class="survey-title">アンケート</h1>
+            </div>
+            <div class="already-responded">
+                <h3>✓ 回答済み</h3>
+                <p>今月のアンケートは既に回答いただいています。<br>ご協力ありがとうございました！</p>
+            </div>
+        {% else %}
+            <div class="survey-header">
+                <div class="survey-badge">{{ survey.year }}年{{ survey.month }}月</div>
+                <h1 class="survey-title">今月のアンケート</h1>
+                <p class="survey-description">
+                    {{ survey.questions|length }}つの質問に回答してください。所要時間は約1〜2分です。<br>
+                    すべての回答は匿名で処理されます。
+                </p>
+            </div>
+
+            <form id="surveyForm">
+                <input type="hidden" id="surveyId" value="{{ survey.id }}">
+                <input type="hidden" id="questionCount" value="{{ survey.questions|length }}">
+                
+                <div class="survey-card">
+                    {% for question in survey.questions %}
+                    {% set q_index = loop.index0 %}
+                    <div class="question-block">
+                        <div class="question-number">{{ loop.index }}</div>
+                        <div class="question-text">{{ question.question }}</div>
+                        <div class="answer-options">
+                            {% for option in question.options %}
+                            <div class="answer-option">
+                                <input
+                                    type="radio"
+                                    name="answer{{ q_index }}"
+                                    id="q{{ q_index }}a{{ loop.index }}"
+                                    value="{{ loop.index }}"
+                                    required
+                                >
+                                <label for="q{{ q_index }}a{{ loop.index }}" class="answer-label">
+                                    <span class="answer-emoji">
+                                        {% if loop.index == 1 %}😞
+                                        {% elif loop.index == 2 %}😕
+                                        {% elif loop.index == 3 %}😐
+                                        {% elif loop.index == 4 %}🙂
+                                        {% elif loop.index == 5 %}😊
+                                        {% endif %}
+                                    </span>
+                                    <span class="answer-text">{{ option }}</span>
+                                </label>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% endfor %}
+
+                    <div class="comments-section">
+                        <label class="comments-label">ご意見・ご要望（任意）</label>
+                        <textarea 
+                            id="comments" 
+                            class="comments-textarea" 
+                            placeholder="今月のアンケートに関するご意見などご自由にお書きください。"
+                            maxlength="200"
+                        ></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn" id="submitBtn">回答を送信する</button>
+                </div>
+            </form>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.getElementById('surveyForm')?.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        const surveyId = document.getElementById('surveyId').value;
+        const questionCount = parseInt(document.getElementById('questionCount').value);
+        const comments = document.getElementById('comments').value.trim();
+        const submitBtn = document.getElementById('submitBtn');
+        
+        const answers = [];
+        for (let i = 0; i < questionCount; i++) {
+            const selectedAnswer = document.querySelector(`input[name="answer${i}"]:checked`);
+            if (!selectedAnswer) {
+                alert('すべての質問に回答してください');
+                return;
+            }
+            answers.push(parseInt(selectedAnswer.value));
+        }
+        
+        submitBtn.disabled = true;
+        submitBtn.textContent = '送信中...';
+        
+        try {
+            const response = await fetch('/survey/submit', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({
+                    survey_id: surveyId,
+                    answers: answers,
+                    comments: comments
+                })
+            });
+            
+            const data = await response.json();
+            
+            if (data.success) {
+                alert('回答を送信しました。ご協力ありがとうございました！');
+                window.location.reload();
+            } else {
+                alert(data.message || '送信に失敗しました');
+                submitBtn.disabled = false;
+                submitBtn.textContent = '回答を送信する';
+            }
+        } catch (error) {
+            alert('エラーが発生しました。');
+            submitBtn.disabled = false;
+            submitBtn.textContent = '回答を送信する';
+        }
+    });
+</script>
+{% endblock %}

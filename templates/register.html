@@ -1,0 +1,326 @@
+{% extends "base.html" %}
+
+{% block title %}初期設定 - VoiceLoop{% endblock %}
+
+{% block page_css %}
+<style>
+    .main-content {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: calc(100vh - 200px);
+        padding: 40px 0;
+    }
+    
+    .register-container {
+        width: 100%;
+        max-width: 600px;
+        padding: 0 20px;
+    }
+    
+    .register-card {
+        background: white;
+        border-radius: 20px;
+        padding: 50px 40px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+    
+    .register-header {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+    
+    .register-title {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: var(--dark-color);
+        margin-bottom: 10px;
+    }
+    
+    .register-subtitle {
+        color: #64748b;
+        font-size: 0.95rem;
+        line-height: 1.6;
+    }
+    
+    .form-section {
+        margin-bottom: 35px;
+    }
+    
+    .section-label {
+        display: block;
+        font-weight: 600;
+        color: var(--dark-color);
+        margin-bottom: 15px;
+        font-size: 1.1rem;
+    }
+    
+    .form-input {
+        width: 100%;
+        padding: 14px 16px;
+        border: 2px solid #e2e8f0;
+        border-radius: 10px;
+        font-size: 1rem;
+        transition: all 0.3s;
+        box-sizing: border-box;
+    }
+    
+    .form-input:focus {
+        outline: none;
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+    }
+    
+    .input-hint {
+        color: #94a3b8;
+        font-size: 0.85rem;
+        margin-top: 6px;
+    }
+    
+    .icon-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+        gap: 15px;
+        margin-top: 15px;
+    }
+    
+    .icon-option {
+        aspect-ratio: 1;
+        border: 3px solid #e2e8f0;
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2.5rem;
+        cursor: pointer;
+        transition: all 0.3s;
+        background: white;
+    }
+    
+    .icon-option:hover {
+        border-color: var(--primary-color);
+        transform: scale(1.05);
+    }
+    
+    .icon-option.selected {
+        border-color: var(--primary-color);
+        background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(139, 92, 246, 0.1));
+        box-shadow: 0 4px 12px rgba(99, 102, 241, 0.2);
+    }
+    
+    .btn-register {
+        width: 100%;
+        padding: 16px;
+        background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+    }
+    
+    .btn-register:hover:not(:disabled) {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(99, 102, 241, 0.4);
+    }
+    
+    .btn-register:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+    
+    .notice-box {
+        background: #f0f9ff;
+        border: 1px solid #bae6fd;
+        border-radius: 12px;
+        padding: 16px;
+        margin-bottom: 30px;
+    }
+    
+    .notice-box p {
+        color: #0369a1;
+        font-size: 0.9rem;
+        margin: 0;
+        line-height: 1.6;
+    }
+    
+    @media (max-width: 768px) {
+        .register-card {
+            padding: 40px 30px;
+        }
+        
+        .register-title {
+            font-size: 1.5rem;
+        }
+        
+        .icon-grid {
+            grid-template-columns: repeat(4, 1fr);
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="register-container">
+    <div class="register-card">
+        <div class="register-header">
+            <h1 class="register-title">初期設定</h1>
+            <p class="register-subtitle">
+               VoiceLooppへようこそ！<br>
+                ニックネームとアイコンを設定してください
+            </p>
+        </div>
+        
+        <div class="notice-box">
+            <p>
+                ⓘ ニックネームとアイコンは匿名性を保つため、他のユーザーに表示されます。<br>
+                本名や個人を特定できる情報は使用しないでください。
+            </p>
+        </div>
+        
+        <form id="registerForm">
+            <!-- ニックネーム入力 -->
+            <div class="form-section">
+                <label class="section-label">ニックネーム</label>
+                <input 
+                    type="text" 
+                    class="form-input" 
+                    id="nickname" 
+                    name="nickname"
+                    placeholder="例: さくら、太郎、user123"
+                    required
+                    maxlength="20"
+                >
+                <p class="input-hint">20文字以内で入力してください</p>
+            </div>
+            
+            <!-- アイコン選択 -->
+            <div class="form-section">
+                <label class="section-label">アイコン</label>
+                <div class="icon-grid">
+                    <div class="icon-option" data-icon="🐶" onclick="selectIcon(this)">🐶</div>
+                    <div class="icon-option" data-icon="🐱" onclick="selectIcon(this)">🐱</div>
+                    <div class="icon-option" data-icon="🐻" onclick="selectIcon(this)">🐻</div>
+                    <div class="icon-option" data-icon="🐼" onclick="selectIcon(this)">🐼</div>
+                    <div class="icon-option" data-icon="🦊" onclick="selectIcon(this)">🦊</div>
+                    <div class="icon-option" data-icon="🐯" onclick="selectIcon(this)">🐯</div>
+                    <div class="icon-option" data-icon="🦁" onclick="selectIcon(this)">🦁</div>
+                    <div class="icon-option" data-icon="🐸" onclick="selectIcon(this)">🐸</div>
+                    <div class="icon-option" data-icon="🐵" onclick="selectIcon(this)">🐵</div>
+                    <div class="icon-option" data-icon="🐧" onclick="selectIcon(this)">🐧</div>
+                    <div class="icon-option" data-icon="🐦" onclick="selectIcon(this)">🐦</div>
+                    <div class="icon-option" data-icon="🦅" onclick="selectIcon(this)">🦅</div>
+                    <div class="icon-option" data-icon="🦉" onclick="selectIcon(this)">🦉</div>
+                    <div class="icon-option" data-icon="🦋" onclick="selectIcon(this)">🦋</div>
+                    <div class="icon-option" data-icon="🐢" onclick="selectIcon(this)">🐢</div>
+                    <div class="icon-option" data-icon="🐙" onclick="selectIcon(this)">🐙</div>
+                    <div class="icon-option" data-icon="🌸" onclick="selectIcon(this)">🌸</div>
+                    <div class="icon-option" data-icon="🌻" onclick="selectIcon(this)">🌻</div>
+                    <div class="icon-option" data-icon="🌺" onclick="selectIcon(this)">🌺</div>
+                    <div class="icon-option" data-icon="🍀" onclick="selectIcon(this)">🍀</div>
+                    <div class="icon-option" data-icon="⭐" onclick="selectIcon(this)">⭐</div>
+                    <div class="icon-option" data-icon="🌙" onclick="selectIcon(this)">🌙</div>
+                    <div class="icon-option" data-icon="☀️" onclick="selectIcon(this)">☀️</div>
+                    <div class="icon-option" data-icon="🌈" onclick="selectIcon(this)">🌈</div>
+                </div>
+                <input type="hidden" id="selectedIcon" name="icon" required>
+                <p class="input-hint">お好きなアイコンを選択してください</p>
+            </div>
+            
+            <button type="submit" class="btn-register" id="submitBtn" disabled>設定を完了する</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    let selectedIconValue = null;
+    
+    // アイコン選択
+    function selectIcon(element) {
+        // 他の選択を解除
+        document.querySelectorAll('.icon-option').forEach(icon => {
+            icon.classList.remove('selected');
+        });
+        
+        // 選択したアイコンをマーク
+        element.classList.add('selected');
+        selectedIconValue = element.dataset.icon;
+        document.getElementById('selectedIcon').value = selectedIconValue;
+        
+        // ボタンの有効化をチェック
+        checkFormValidity();
+    }
+    
+    // フォームの有効性チェック
+    function checkFormValidity() {
+        const nickname = document.getElementById('nickname').value.trim();
+        const submitBtn = document.getElementById('submitBtn');
+        
+        if (nickname && selectedIconValue) {
+            submitBtn.disabled = false;
+        } else {
+            submitBtn.disabled = true;
+        }
+    }
+    
+    // ニックネーム入力時のチェック
+    document.getElementById('nickname').addEventListener('input', checkFormValidity);
+    
+    // フォーム送信
+    document.getElementById('registerForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        const nickname = document.getElementById('nickname').value.trim();
+        const icon = document.getElementById('selectedIcon').value;
+        const submitBtn = document.getElementById('submitBtn');
+        
+        if (!nickname || !icon) {
+            alert('ニックネームとアイコンを選択してください');
+            return;
+        }
+        
+        // ボタンを無効化
+        submitBtn.disabled = true;
+        submitBtn.textContent = '登録中...';
+        
+        try {
+            // サーバーに登録リクエストを送信
+            const response = await fetch('/register', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    nickname: nickname,
+                    icon: icon
+                })
+            });
+            
+            const data = await response.json();
+            
+            if (data.success) {
+                // 登録完了
+                alert(`登録完了！\n\nニックネーム: ${nickname}\nアイコン: ${icon}\n\VoiceLooppへようこそ！`);
+                
+                // ホームへリダイレクト
+                window.location.href = '/';
+            } else {
+                // エラー
+                alert(data.message || '登録に失敗しました');
+                submitBtn.disabled = false;
+                submitBtn.textContent = '設定を完了する';
+            }
+        } catch (error) {
+            console.error('登録エラー:', error);
+            alert('エラーが発生しました。もう一度お試しください。');
+            submitBtn.disabled = false;
+            submitBtn.textContent = '設定を完了する';
+        }
+    });
+</script>
+{% endblock %}
